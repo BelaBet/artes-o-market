@@ -1,0 +1,14 @@
+CREATE INDEX IF NOT EXISTS idx_artisan_materials_material_id ON public.artisan_materials(material_id);
+CREATE INDEX IF NOT EXISTS idx_artisan_styles_style_id ON public.artisan_styles(style_id);
+CREATE INDEX IF NOT EXISTS idx_artisan_techniques_technique_id ON public.artisan_techniques(technique_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_product_id ON public.order_items(product_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_experience_id ON public.order_items(experience_id);
+CREATE INDEX IF NOT EXISTS idx_favorites_product_id ON public.favorites(product_id);
+CREATE INDEX IF NOT EXISTS idx_conversations_product_id ON public.conversations(product_id);
+CREATE INDEX IF NOT EXISTS idx_messages_sender_id ON public.messages(sender_id);
+CREATE INDEX IF NOT EXISTS idx_custom_requests_source_product_id ON public.custom_requests(source_product_id);
+CREATE INDEX IF NOT EXISTS idx_custom_requests_selected_artisan_id ON public.custom_requests(selected_artisan_id);
+CREATE INDEX IF NOT EXISTS idx_custom_request_attachments_uploaded_by ON public.custom_request_attachments(uploaded_by);
+CREATE INDEX IF NOT EXISTS idx_reviews_author_id ON public.reviews(author_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_experience_id ON public.reviews(experience_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_legacy_artisan_user_id ON public.reviews_legacy(artisan_user_id);
