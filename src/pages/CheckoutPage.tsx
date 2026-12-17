@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCheckout, type Endereco, type MetodoPagamento } from "@/hooks/useCheckout";
-import { formatPrice } from "@/lib/data";
+import { usePlatformSettings, calcularTaxaDeServicoCents } from "@/hooks/usePlatformSettings";
+import { formatPrice, formatPriceCents } from "@/lib/data";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { tokenizarCartao } from "@/lib/pagarme";
 import { mascararDocumento, documentoValido } from "@/lib/documento";
@@ -16,10 +17,11 @@ const rotulo = "block text-[0.6rem] tracking-[0.16em] uppercase text-muted-foreg
 const ENDERECO_VAZIO: Endereco = { zipcode: "", street: "", number: "", complement: "", district: "", city: "", state: "" };
 
 const CheckoutPage = () => {
-  const { items, totalPrice, clearCart, requerEndereco } = useCart();
+  const { items, clearCart, requerEndereco } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { finalizar, processando, erro } = useCheckout();
+  const { taxas } = usePlatformSettings();
   usePageMeta("Finalizar compra");
 
   const [nome, setNome] = useState((user?.user_metadata?.display_name as string) ?? "");
@@ -73,6 +75,10 @@ const CheckoutPage = () => {
       </div>
     );
   }
+
+  const subtotalCents = items.reduce((soma, i) => soma + i.priceCents * i.qty, 0);
+  const taxaServicoCents = calcularTaxaDeServicoCents(metodo, subtotalCents, taxas);
+  const totalComTaxaCents = subtotalCents + taxaServicoCents;
 
   const documentoPreenchido = documento.trim().length > 0;
   const documentoOk = !documentoPreenchido || documentoValido(documento);
@@ -294,7 +300,7 @@ const CheckoutPage = () => {
                   >
                     {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
                       <option key={n} value={n}>
-                        {n}x {n === 1 ? "à vista" : `de ${formatPrice(totalPrice / n)}`}
+                        {n}x {n === 1 ? "à vista" : `de ${formatPriceCents(Math.round(totalComTaxaCents / n))}`}
                       </option>
                     ))}
                   </select>
@@ -314,9 +320,26 @@ const CheckoutPage = () => {
               </div>
             ))}
           </div>
-          <div className="flex justify-between font-display text-[1.1rem] pt-3 border-t border-border mb-5">
-            <span>Total</span>
-            <span className="font-times">{formatPrice(totalPrice)}</span>
+          <div className="space-y-1.5 pt-3 border-t border-border mb-5">
+            <div className="flex justify-between text-[0.78rem] text-muted-foreground">
+              <span>Subtotal</span>
+              <span className="font-times">{formatPriceCents(subtotalCents)}</span>
+            </div>
+            {taxaServicoCents > 0 && (
+              <div className="flex justify-between text-[0.78rem] text-muted-foreground">
+                <span>
+                  Taxa de serviço
+                  {metodo === "pix" && " (Pix)"}
+                  {metodo === "credit_card" && " (cartão)"}
+                  {metodo === "boleto" && " (boleto)"}
+                </span>
+                <span className="font-times">{formatPriceCents(taxaServicoCents)}</span>
+              </div>
+            )}
+            <div className="flex justify-between font-display text-[1.1rem] pt-1.5">
+              <span>Total</span>
+              <span className="font-times">{formatPriceCents(totalComTaxaCents)}</span>
+            </div>
           </div>
           {erro && <p className="text-[0.76rem] text-destructive mb-3">{erro}</p>}
           <button
