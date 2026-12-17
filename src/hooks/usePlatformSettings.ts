@@ -48,3 +48,8 @@ export function calcularTaxaDeServicoCents(
   const bps = metodo === "pix" ? taxas.pixBps : taxas.cardBps;
   return Math.floor((subtotalCents * bps) / 10000);
 }
+
+/** "399" (bps) → "3,99%" */
+export function formatarPercentualBps(bps: number): string {
+  return `${(bps / 100).toFixed(2).replace(".", ",")}%`;
+}

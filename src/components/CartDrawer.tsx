@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { formatPrice } from "@/lib/data";
+import { usePlatformSettings, formatarPercentualBps } from "@/hooks/usePlatformSettings";
+import { formatPrice, formatPriceCents } from "@/lib/data";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import {
   Sheet,
@@ -14,6 +15,7 @@ import {
 const CartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, totalItems, totalPrice } = useCart();
   const { user } = useAuth();
+  const { taxas } = usePlatformSettings();
   const navigate = useNavigate();
 
   const finalizarCompra = () => {
@@ -105,6 +107,9 @@ const CartDrawer = () => {
               </div>
               <p className="text-[0.6rem] text-muted-foreground tracking-wide">
                 Frete calculado no checkout · Parcele em até 6x
+              </p>
+              <p className="text-[0.6rem] text-muted-foreground tracking-wide">
+                Taxa de pagamento: Pix {formatarPercentualBps(taxas.pixBps)} · Cartão {formatarPercentualBps(taxas.cardBps)} · Boleto {formatPriceCents(taxas.boletoCents)}
               </p>
               <button
                 onClick={finalizarCompra}
