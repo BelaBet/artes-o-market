@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           recipient_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           can_withdraw?: boolean
@@ -75,6 +76,7 @@ export type Database = {
           material_id: string
           outro: string | null
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           is_primary?: boolean
@@ -117,6 +119,7 @@ export type Database = {
           created_at: string
           offering_type: Database["public"]["Enums"]["offering_type"]
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           created_at?: string
@@ -149,6 +152,7 @@ export type Database = {
           artisan_id: string
           style_id: string
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           style_id: string
@@ -187,6 +191,7 @@ export type Database = {
           is_primary: boolean
           technique_id: string
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           is_primary?: boolean
@@ -276,6 +281,7 @@ export type Database = {
           workshop_image_url: string | null
           years_of_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           accepts_custom_orders?: boolean
           accepts_large_orders?: boolean
@@ -386,6 +392,22 @@ export type Database = {
         }
         Relationships: []
       }
+      card_installment_fees: {
+        Row: {
+          fee_bps: number
+          installments: number
+        }
+        ComputedFields: never
+        Insert: {
+          fee_bps: number
+          installments: number
+        }
+        Update: {
+          fee_bps?: number
+          installments?: number
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -394,6 +416,7 @@ export type Database = {
           position: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -420,6 +443,7 @@ export type Database = {
           product_id: string | null
           request_id: string | null
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           buyer_user_id: string
@@ -481,6 +505,7 @@ export type Database = {
           storage_path: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -525,6 +550,7 @@ export type Database = {
           quantity: number | null
           request_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -570,6 +596,7 @@ export type Database = {
           sent_at: string
           viewed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           decline_reason?: string | null
@@ -624,7 +651,7 @@ export type Database = {
           budget_min_cents: number | null
           buyer_user_id: string
           created_at: string
-          customizations: Json
+          customizations: NonNullable<Json>
           delivery_city: string | null
           delivery_postal_code: string | null
           delivery_state: string | null
@@ -647,12 +674,13 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget_max_cents?: number | null
           budget_min_cents?: number | null
           buyer_user_id: string
           created_at?: string
-          customizations?: Json
+          customizations?: NonNullable<Json>
           delivery_city?: string | null
           delivery_postal_code?: string | null
           delivery_state?: string | null
@@ -664,7 +692,7 @@ export type Database = {
           id?: string
           intended_use?: string | null
           max_proposals?: number
-          number?: never
+          number?: number
           published_at?: string | null
           quantity_max?: number | null
           quantity_min?: number | null
@@ -680,7 +708,7 @@ export type Database = {
           budget_min_cents?: number | null
           buyer_user_id?: string
           created_at?: string
-          customizations?: Json
+          customizations?: NonNullable<Json>
           delivery_city?: string | null
           delivery_postal_code?: string | null
           delivery_state?: string | null
@@ -692,7 +720,7 @@ export type Database = {
           id?: string
           intended_use?: string | null
           max_proposals?: number
-          number?: never
+          number?: number
           published_at?: string | null
           quantity_max?: number | null
           quantity_min?: number | null
@@ -748,6 +776,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           capacity?: number | null
@@ -812,6 +841,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -841,6 +871,7 @@ export type Database = {
           position: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -864,6 +895,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -908,6 +940,7 @@ export type Database = {
           total_cents: number
           unit_price_cents: number
         }
+        ComputedFields: never
         Insert: {
           artisan_amount_cents: number
           artisan_id: string
@@ -1018,6 +1051,7 @@ export type Database = {
           total_cents: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           boleto_line?: string | null
           boleto_url?: string | null
@@ -1032,7 +1066,7 @@ export type Database = {
           id?: string
           installments?: number
           notes?: string | null
-          number?: never
+          number?: number
           pagarme_charge_id?: string | null
           pagarme_order_id?: string | null
           paid_at?: string | null
@@ -1069,7 +1103,7 @@ export type Database = {
           id?: string
           installments?: number
           notes?: string | null
-          number?: never
+          number?: number
           pagarme_charge_id?: string | null
           pagarme_order_id?: string | null
           paid_at?: string | null
@@ -1102,9 +1136,10 @@ export type Database = {
           event_type: string
           id: string
           order_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -1112,7 +1147,7 @@ export type Database = {
           event_type: string
           id?: string
           order_id?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string | null
         }
         Update: {
@@ -1122,7 +1157,7 @@ export type Database = {
           event_type?: string
           id?: string
           order_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string | null
         }
         Relationships: [
@@ -1145,6 +1180,7 @@ export type Database = {
           support_email: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           default_commission_bps?: number
           id?: boolean
@@ -1177,6 +1213,7 @@ export type Database = {
           tint: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -1227,6 +1264,7 @@ export type Database = {
           updated_at: string
           weight_grams: number | null
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           category_id?: string | null
@@ -1298,6 +1336,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -1339,6 +1378,7 @@ export type Database = {
           replied_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artisan_id: string
           artisan_reply?: string | null
@@ -1416,6 +1456,7 @@ export type Database = {
           reviewer_city: string | null
           reviewer_name: string
         }
+        ComputedFields: never
         Insert: {
           artisan_user_id: string
           comment?: string | null
@@ -1445,6 +1486,7 @@ export type Database = {
           position: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -1466,6 +1508,7 @@ export type Database = {
           position: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -1487,6 +1530,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1503,29 +1547,6 @@ export type Database = {
       }
     }
     Views: {
-      artisan_ratings: {
-        Row: {
-          artisan_id: string | null
-          average_rating: number | null
-          review_count: number | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "reviews_artisan_id_fkey"
-            columns: ["artisan_id"]
-            isOneToOne: false
-            referencedRelation: "artisans"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "reviews_artisan_id_fkey"
-            columns: ["artisan_id"]
-            isOneToOne: false
-            referencedRelation: "artisans_publicas"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       artisans_publicas: {
         Row: {
           accepts_custom_orders: boolean | null
@@ -1572,6 +1593,7 @@ export type Database = {
           workshop_image_url: string | null
           years_of_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           accepts_custom_orders?: boolean | null
           accepts_large_orders?: boolean | null
@@ -1664,33 +1686,6 @@ export type Database = {
         }
         Relationships: []
       }
-      meu_recebimento: {
-        Row: {
-          artisan_id: string | null
-          cadastrado: boolean | null
-          can_withdraw: boolean | null
-          kyc_status: string | null
-          kyc_url: string | null
-          kyc_url_expires_at: string | null
-          recipient_status: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "artisan_billing_artisan_id_fkey"
-            columns: ["artisan_id"]
-            isOneToOne: true
-            referencedRelation: "artisans"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "artisan_billing_artisan_id_fkey"
-            columns: ["artisan_id"]
-            isOneToOne: true
-            referencedRelation: "artisans_publicas"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       profiles_publicos: {
         Row: {
           avatar_url: string | null
@@ -1698,6 +1693,21 @@ export type Database = {
           display_name: string | null
           state: string | null
           user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          city?: string | null
+          display_name?: string | null
+          state?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          city?: string | null
+          display_name?: string | null
+          state?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -1719,7 +1729,7 @@ export type Database = {
       caminho_e_da_minha_loja: { Args: { _name: string }; Returns: boolean }
       comissao_bps: { Args: { _artisan_id: string }; Returns: number }
       concluir_onboarding: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accepts_custom_orders: boolean
           accepts_large_orders: boolean
@@ -1963,7 +1973,7 @@ export type Database = {
           budget_min_cents: number | null
           buyer_user_id: string
           created_at: string
-          customizations: Json
+          customizations: NonNullable<Json>
           delivery_city: string | null
           delivery_postal_code: string | null
           delivery_state: string | null
@@ -2064,9 +2074,9 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       minha_loja: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accepts_custom_orders: boolean
           accepts_large_orders: boolean
@@ -2128,7 +2138,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      my_artisan_id: { Args: never; Returns: string }
+      my_artisan_id: { Args: Record<PropertyKey, never>; Returns: string }
       owns_artisan: { Args: { _artisan_id: string }; Returns: boolean }
       participa_da_conversa: {
         Args: { _conversation_id: string }
@@ -2158,6 +2168,7 @@ export type Database = {
       }
       taxa_de_servico: {
         Args: {
+          _installments?: number
           _metodo: Database["public"]["Enums"]["payment_method"]
           _subtotal_cents: number
         }
@@ -2248,12 +2259,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2277,11 +2288,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2302,11 +2313,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2327,11 +2338,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -2344,11 +2355,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }

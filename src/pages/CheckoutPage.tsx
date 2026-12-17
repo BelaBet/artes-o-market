@@ -77,7 +77,7 @@ const CheckoutPage = () => {
   }
 
   const subtotalCents = items.reduce((soma, i) => soma + i.priceCents * i.qty, 0);
-  const taxaServicoCents = calcularTaxaDeServicoCents(metodo, subtotalCents, taxas);
+  const taxaServicoCents = calcularTaxaDeServicoCents(metodo, subtotalCents, taxas, parcelas);
   const totalComTaxaCents = subtotalCents + taxaServicoCents;
 
   const documentoPreenchido = documento.trim().length > 0;
@@ -298,11 +298,14 @@ const CheckoutPage = () => {
                     value={parcelas}
                     onChange={(e) => setParcelas(Number(e.target.value))}
                   >
-                    {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-                      <option key={n} value={n}>
-                        {n}x {n === 1 ? "à vista" : `de ${formatPriceCents(Math.round(totalComTaxaCents / n))}`}
-                      </option>
-                    ))}
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => {
+                      const totalDaParcela = subtotalCents + calcularTaxaDeServicoCents("credit_card", subtotalCents, taxas, n);
+                      return (
+                        <option key={n} value={n}>
+                          {n}x {n === 1 ? "à vista" : `de ${formatPriceCents(Math.round(totalDaParcela / n))}`}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
               </div>
