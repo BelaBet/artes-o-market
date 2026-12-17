@@ -126,16 +126,28 @@ Deno.serve(async (req) => {
       options: { charge_processing_fee: false, liable: false, charge_remainder_fee: false },
     }));
 
+  // O Pagar.me cobra a soma dos `items`, não o total_cents do nosso
+  // pedido — então frete e taxa de serviço (já somados em total_cents
+  // por private.definir_pagamento) precisam virar item também, senão a
+  // cobrança real sai menor que o valor combinado no checkout.
+  const itensPagarme = itens.map((it, i) => ({
+    amount: it.total_cents,
+    description: it.title.slice(0, 255),
+    quantity: it.quantity,
+    // Exigido pelo Pagar.me para gerar boleto ("The item Code is
+    // required") — pra Pix passava sem ele, então passou despercebido.
+    code: `${order.number ?? order.id}-${i + 1}`,
+  }));
+  if (order.shipping_cents > 0) {
+    itensPagarme.push({ amount: order.shipping_cents, description: "Frete", quantity: 1, code: `${order.number ?? order.id}-frete` });
+  }
+  if (order.service_fee_cents > 0) {
+    itensPagarme.push({ amount: order.service_fee_cents, description: "Taxa de serviço", quantity: 1, code: `${order.number ?? order.id}-taxa` });
+  }
+
   const payload: Record<string, unknown> = {
     code: order.number?.toString(),
-    items: itens.map((it, i) => ({
-      amount: it.total_cents,
-      description: it.title.slice(0, 255),
-      quantity: it.quantity,
-      // Exigido pelo Pagar.me para gerar boleto ("The item Code is
-      // required") — pra Pix passava sem ele, então passou despercebido.
-      code: `${order.number ?? order.id}-${i + 1}`,
-    })),
+    items: itensPagarme,
     customer: {
       name: order.buyer_name,
       email: order.buyer_email,
