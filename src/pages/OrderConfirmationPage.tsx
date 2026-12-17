@@ -127,6 +127,17 @@ const OrderConfirmationPage = () => {
 
       <div className="font-times text-[1.3rem] mb-8">{formatPriceCents(pedido.total_cents)}</div>
 
+      {pedido.paid_at && (
+        <div className="mb-5">
+          <Link
+            to={`/pedido/${pedido.id}/comprovante`}
+            className="inline-block border border-foreground px-5 py-2 font-body text-[0.68rem] tracking-[0.14em] uppercase hover:bg-foreground hover:text-background transition-colors"
+          >
+            Ver comprovante de pagamento
+          </Link>
+        </div>
+      )}
+
       <Link to="/catalogo" className="text-[0.74rem] tracking-[0.1em] uppercase text-terra hover:underline">
         Continuar comprando
       </Link>

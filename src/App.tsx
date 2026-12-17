@@ -29,6 +29,7 @@ import ProductDetailPage from "./pages/ProductDetailPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import TermosPage from "./pages/TermosPage";
 import PrivacidadePage from "./pages/PrivacidadePage";
+import PaymentReceiptPage from "./pages/PaymentReceiptPage";
 
 const queryClient = new QueryClient();
 
@@ -107,6 +108,14 @@ const App = () => {
                   </Route>
 
                   {/* Rotas sem header */}
+                  <Route
+                    path="/pedido/:id/comprovante"
+                    element={
+                      <ProtectedRoute>
+                        <PaymentReceiptPage />
+                      </ProtectedRoute>
+                    }
+                  />
                   <Route path="/entrar" element={<ArtisanAuthPage />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/reset-password" element={<ResetPasswordPage />} />
